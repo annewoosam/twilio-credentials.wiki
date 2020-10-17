@@ -376,6 +376,10 @@ https://www.twilio.com/docs/errors/21608
 
 #### If you log into your Twilio dashboard you'll see verify number on the upper right as a link. Click on the link to add the number, one by one of family and friends, who will need to tell you the verification code they receive from Twilio. Have them add the number to your contact on their phone, noting that the message will say from Twilio trial account. 
 
+```sh
+quit() then arrow-up then hit return or CTRL-D and arrow-up then hit return to send another message
+```
+
 #### Now even if cell service is out, if wifi works you may be able to reach their cell and message them or get them to start up Google or another messaging platform you can use together. If this works well for you, consider a paid account for unlimited sending.
 
 ##### Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account. This will be tackled soon and reported on.
