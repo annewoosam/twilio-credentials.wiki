@@ -1,7 +1,9 @@
-Welcome to the twilio-credentials wiki!
-This repo will document the process for creating Twilio secure credentials.
-This sample is based on the reminders instructions.
-Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
+# Welcome to the twilio-credentials wiki!
+# This repo will document the process for creating Twilio secure credentials.
+
+# Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
+
+# This sample is based on interpreting the reminders instructions. Comments are indicated by a #. Terminal entries by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
 
 $ mkdir twilio_sms_reminders
 $ cd twilio_sms_reminders
@@ -221,7 +223,41 @@ or
 
 (env) $ git push -u origin master
 
+# This sample is based on interpreting multiple documents to secure the send-sms as the sample instructions are insecure which Twilio notes.
+# It assumes you have signed up for Twilio.
 
+(env) $ mkdir twilio_send_sms
 
+(env) $ cd twilio_send_sms
+
+(env) $ echo "export TWILIO_ACCOUNT_SID='YourAccountSIDHere" > twilio.env
+
+(env) $ echo "export TWILIO_AUTH_TOKEN='YourAuthTokenHere'" >> twilio.env
+
+(env) $ echo "export TWILIO_SMS_FROM='+1YourTwilioPhoneNumber'" >> twilio.env
+
+(env) $ cat twilio.env
+
+(env) $ source ./twilio.env
+
+(env) $ echo "twilio.env" >> .gitignore
+
+# Make sure to obtain/create/update Twilio's sample send_sms.py
+# to import os
+# to update the hardcoded SID, TOKEN and Phone Number, using the following as an example, noting that the variables are enclosed in single quotes.
+# account_sid = os.environ['TWILIO_ACCOUNT_SID']
+
+(env) $ git init
+
+(env) $ git add send_sms.py
+
+(env) $ git remote add origin https://github.com/annewoosam/twilio_send_sms.git
+
+(env) $ git push origin master
+
+# At this point your send SMS will send a hardcoded SMS and message to your phone. To make the SMS more dynamic, edit the Python file to allow interactive input within the Terminal or create a  basic form with input for the phone number to send to and the message to send. You should then be able to send SMS texts from your terminal/the web without needing to know the service provider and SMS gateway of the recipient or use cell service.
+
+# Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account.
+  
 
 
