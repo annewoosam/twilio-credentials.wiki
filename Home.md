@@ -4,24 +4,31 @@
 ### Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
 
 ### This sample is based on interpreting the reminders instructions. Terminal entries are indicated by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
+
 ```sh
 $ mkdir twilio_sms_reminders
 ```
+
 ```sh
 $ cd twilio_sms_reminders
 ```
+
 ```sh
 $ python -m venv venv
 ```
+
 ```sh
 $ virtualenv env
 ```
+
 ```sh
 $ source env/bin/activate
 ```
+
 ```sh
 (env) $ pip install flask twilio python-dateutil python-dotenv
 ```
+
 ```sh
 (env) $ pip freeze > requirements.txt
 or
@@ -29,12 +36,15 @@ or
 or
  sudo -H pip freeze > requirements.txt
 ```
+
 ```sh
 (env) $ touch reminder_json_helper.py
 ```
+
 ```sh
 (env) $ cat reminder_json_helper.py
 ```
+
 ```sh
 (env) $ echo "import os
 > import json
@@ -75,15 +85,19 @@ or
 >     with open(filename, 'w') as outfile:
 >         json.dump(data, outfile, indent=4)" >> reminder_json_helper.py
 ```
+
 ```sh
 (env) $ cat reminder_json_helper.py
 ```
+
 ```sh
 (env) $ touch main.py
 ```
+
 ```sh
 (env) $ cat main.py
 ```
+
 ```sh
 (env) $ echo "import os
 > from flask import Flask, request, jsonify, abort
@@ -147,21 +161,29 @@ or
 > if __name__ == '__main__':
 >     app.run()" > main.py
 ```
+
 ```sh
 (env) $ cat main.py
 ```
+
 ```sh
 (env) $ touch .env
 ```
+
 ```sh
 (env) $ echo "TWILIO_ACCOUNT_SID=YourAccountSIDHere
 > TWILIO_AUTH_TOKEN=YourAuthTokenHere
 > TWILIO_SMS_FROM=YourTwilioPhoneNumberHere" > .env
 ```
+
 ```sh
 (env) $ cat .env
 ```
+
+```sh
 (env) $ touch send_reminders.py
+```
+
 ```sh
 (env) $ echo "import os
 > from reminder_json_helper import read_reminder_json, write_reminder_json
@@ -171,9 +193,11 @@ or
 > from twilio.http.http_client import TwilioHttpClient
 > from dotenv import load_dotenv" > send_reminders.py
 ```
+
 ```sh
 (env) $ cat send_reminders.py
 ```
+
 ```sh
 (env) $ echo "import os
 > from reminder_json_helper import read_reminder_json, write_reminder_json
@@ -225,31 +249,43 @@ or
 > if __name__ == '__main__':
 >     find_reminders_due()" > send_reminders.py
 ```
+
 ```sh
 (env) $ cat send_reminders.py
 ```
+
 ```sh
 (env) $ touch .gitignore
 ```
+
+```sh
 (env) $ echo ".env
+```
+
 ```sh
 > venv
 > reminder.json
 > __pycache__" > .gitignore
 ```
+
 ```sh
 (env) $ cat .gitignore
+
 ```
 (env) $ git init
+
 ```sh
 (env) $ git add .
 ```
+
 ```sh
 (env) $ git commit -m "Initial commit"
 ```
+
 ```sh
 (env) $ git remote add origin YourGitHbRepositoryURL
 ```
+
 ```sh
 (env) $ git push -u origin master
 ```
@@ -260,38 +296,58 @@ or
 ```sh
 (env) $ mkdir twilio_send_sms
 ```
+
 ```sh
 (env) $ cd twilio_send_sms
 ```
+
 ```sh
 (env) $ echo "export TWILIO_ACCOUNT_SID='YourAccountSIDHere" > twilio.env
 ```
+
+```sh
 (env) $ echo "export TWILIO_AUTH_TOKEN='YourAuthTokenHere'" >> twilio.env
+```
 
+```sh
 (env) $ echo "export TWILIO_SMS_FROM='+1YourTwilioPhoneNumber'" >> twilio.env
+```
 
+```sh
 (env) $ cat twilio.env
+```
 
+```sh
 (env) $ source ./twilio.env
+```
 
+```sh
 (env) $ echo "twilio.env" >> .gitignore
+```
 
-# Make sure to obtain/create/update Twilio's sample send_sms.py
-# to import os
-# to update the hardcoded SID, TOKEN and Phone Number, using the following as an example, noting that the variables are enclosed in single quotes.
-# account_sid = os.environ['TWILIO_ACCOUNT_SID']
+### Make sure to obtain/create/update Twilio's sample send_sms.py
+### to import os
+### to update the hardcoded SID, TOKEN and Phone Number, using the following as an example, noting that the variables are enclosed in single quotes.
+### account_sid = os.environ['TWILIO_ACCOUNT_SID']
 
+```sh
 (env) $ git init
+```
 
+```sh
 (env) $ git add send_sms.py
+```
 
+```sh
 (env) $ git remote add origin https://github.com/annewoosam/twilio_send_sms.git
+```
 
+```sh
 (env) $ git push origin master
+```
 
-# At this point your send SMS will send a hardcoded SMS and message to your phone. To make the SMS more dynamic, edit the Python file to allow interactive input within the Terminal or create a  basic form with input for the phone number to send to and the message to send. You should then be able to send SMS texts from your terminal/the web without needing to know the service provider and SMS gateway of the recipient or use cell service.
+### At this point your send SMS will send a hardcoded SMS and message to your phone. To make the SMS more dynamic, edit the Python file to allow interactive input within the Terminal or create a  basic form with input for the phone number to send to and the message to send. You should then be able to send SMS texts from your terminal/the web without needing to know the service provider and SMS gateway of the recipient or use cell service.
 
-# Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account.
+### Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account.
   
-
 
