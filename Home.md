@@ -7,8 +7,12 @@
 ```sh
 $ mkdir twilio_sms_reminders
 ```
+```sh
 $ cd twilio_sms_reminders
+```
+```sh
 $ python -m venv venv
+```
 $ virtualenv env
 $ source env/bin/activate
 (env) $ pip install flask twilio python-dateutil python-dotenv
