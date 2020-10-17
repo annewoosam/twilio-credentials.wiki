@@ -374,9 +374,9 @@ More information may be available here:
 https://www.twilio.com/docs/errors/21608
 ```
 
-#### If you follow the link you will be able to add the number, one by one of family and friends and they will need to tell you the verification code they receive from Twilio. Have them add the number to your contact on their phone. 
+#### If you log into your Twilio dashboard you'll see verify number on the upper right as a link. Click on the link to add the number, one by one of family and friends, who will need to tell you the verification code they receive from Twilio. Have them add the number to your contact on their phone, noting that the message will say from Twilio trial account. 
 
-#### Now even if cell service is out, if wifi works you may be able to reach their cell and message them or get them to start up Google or another messaging platform you can use together.
+#### Now even if cell service is out, if wifi works you may be able to reach their cell and message them or get them to start up Google or another messaging platform you can use together. If this works well for you, consider a paid account for unlimited sending.
 
 ##### Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account. This will be tackled soon and reported on.
   
