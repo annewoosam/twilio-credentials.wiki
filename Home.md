@@ -4,8 +4,9 @@
 # Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
 
 # This sample is based on interpreting the reminders instructions. Comments are indicated by a #. Terminal entries by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
-
+```sh
 $ mkdir twilio_sms_reminders
+```
 $ cd twilio_sms_reminders
 $ python -m venv venv
 $ virtualenv env
