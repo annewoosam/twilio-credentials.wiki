@@ -1,9 +1,9 @@
 ## Welcome to the twilio-credentials wiki!
-# This repo will document the process for creating Twilio secure credentials.
+### This repo will document the process for creating Twilio secure credentials.
 
-# Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
+### Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
 
-# This sample is based on interpreting the reminders instructions. Comments are indicated by a #. Terminal entries by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
+### This sample is based on interpreting the reminders instructions. Comments are indicated by a #. Terminal entries by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
 ```sh
 $ mkdir twilio_sms_reminders
 ```
@@ -13,19 +13,29 @@ $ cd twilio_sms_reminders
 ```sh
 $ python -m venv venv
 ```
+```sh
 $ virtualenv env
+```
+```sh
 $ source env/bin/activate
+```
+```sh
 (env) $ pip install flask twilio python-dateutil python-dotenv
+```
+```sh
 (env) $ pip freeze > requirements.txt
 or
  sudo pip freeze > requirements.txt 
 or
  sudo -H pip freeze > requirements.txt
-
+```
+```sh
 (env) $ touch reminder_json_helper.py
-
+```
+```sh
 (env) $ cat reminder_json_helper.py
-
+```
+```sh
 (env) $ echo "import os
 > import json
 > 
@@ -64,13 +74,17 @@ or
 > def write_reminder_json(data, filename='reminder.json'):
 >     with open(filename, 'w') as outfile:
 >         json.dump(data, outfile, indent=4)" >> reminder_json_helper.py
-
+```
+```sh
 (env) $ cat reminder_json_helper.py
-
+```
+```sh
 (env) $ touch main.py
-
+```
+```sh
 (env) $ cat main.py
-
+```
+```sh
 (env) $ echo "import os
 > from flask import Flask, request, jsonify, abort
 > from reminder_json_helper import read_reminder_json, create_reminder_json, write_reminder_json
@@ -132,19 +146,23 @@ or
 > 
 > if __name__ == '__main__':
 >     app.run()" > main.py
-
+```
+```sh
 (env) $ cat main.py
-
+```
+```sh
 (env) $ touch .env
-
+```
+```sh
 (env) $ echo "TWILIO_ACCOUNT_SID=YourAccountSIDHere
 > TWILIO_AUTH_TOKEN=YourAuthTokenHere
 > TWILIO_SMS_FROM=YourTwilioPhoneNumberHere" > .env
-
+```
+```sh
 (env) $ cat .env
-
+```
 (env) $ touch send_reminders.py
-
+```sh
 (env) $ echo "import os
 > from reminder_json_helper import read_reminder_json, write_reminder_json
 > from dateutil.relativedelta import relativedelta
@@ -152,9 +170,11 @@ or
 > from twilio.rest import Client
 > from twilio.http.http_client import TwilioHttpClient
 > from dotenv import load_dotenv" > send_reminders.py
-
+```
+```sh
 (env) $ cat send_reminders.py
-
+```
+```sh
 (env) $ echo "import os
 > from reminder_json_helper import read_reminder_json, write_reminder_json
 > from dateutil.relativedelta import relativedelta
@@ -204,39 +224,48 @@ or
 > 
 > if __name__ == '__main__':
 >     find_reminders_due()" > send_reminders.py
-
+```
+```sh
 (env) $ cat send_reminders.py
-
-
+```
+```sh
 (env) $ touch .gitignore
-
+```
 (env) $ echo ".env
-
+```sh
 > venv
 > reminder.json
 > __pycache__" > .gitignore
-
+```
+```sh
 (env) $ cat .gitignore
-
+```
 (env) $ git init
-
+```sh
 (env) $ git add .
-
+```
+```sh
 (env) $ git commit -m "Initial commit"
-
+```
+```sh
 (env) $ git remote add origin YourGitHbRepositoryURL
-
+```
+```sh
 (env) $ git push -u origin master
+```
 
-# This sample is based on interpreting multiple documents to secure the send-sms as the sample instructions are insecure which Twilio notes.
-# It assumes you have signed up for Twilio.
+### This sample is based on interpreting multiple documents to secure the send-sms as the sample instructions are insecure which Twilio notes.
+### It assumes you have signed up for Twilio.
 
+```sh
 (env) $ mkdir twilio_send_sms
-
+```
+```sh
 (env) $ cd twilio_send_sms
-
+```
+```sh
 (env) $ echo "export TWILIO_ACCOUNT_SID='YourAccountSIDHere" > twilio.env
-
+```
 (env) $ echo "export TWILIO_AUTH_TOKEN='YourAuthTokenHere'" >> twilio.env
 
 (env) $ echo "export TWILIO_SMS_FROM='+1YourTwilioPhoneNumber'" >> twilio.env
