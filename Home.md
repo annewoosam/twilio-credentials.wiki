@@ -347,8 +347,37 @@ or
 (env) $ git push origin master
 ```
 
-##### At this point your send SMS will send a hardcoded SMS and message to your phone. To make the SMS more dynamic, edit the Python file to allow interactive input within the Terminal or create a  basic form with input for the phone number to send to and the message to send. You should then be able to send SMS texts from your terminal/the web without needing to know the service provider and SMS gateway of the recipient or use cell service.
+##### At this point your send SMS will send a hardcoded SMS and message to your phone when you edit the phone number to your phone number. See the sample file send_sms.py
+ 
+#### To make the SMS more dynamic, edit the Python file to allow interactive input within the Terminal or create a  basic form with input for the phone number to send to and the message to send. 
 
-##### Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account.
+#### See the sample file send_sms_interactive.py to send messages from your terminal. To access the dynamic features:
+
+#### You should then be able to send SMS texts from your terminal without needing to know the service provider and SMS gateway of the recipient or use cell service.
+
+```sh
+python3 -i send_sms_interactive.py
+```
+#### At the prompt enter +1 and the phone number you want to send to as 10 digits only. 
+
+#### For example: +1023456789.
+
+#### If you are on a trial account you will get this message:
+
+```sh
+Twilio returned the following information:
+
+Unable to create record: The number  is unverified. Trial accounts cannot send messages to unverified numbers; verify  at twilio.com/user/account/phone-numbers/verified, or purchase a Twilio number to send messages to unverified numbers.
+
+More information may be available here:
+
+https://www.twilio.com/docs/errors/21608
+```
+
+#### If you follow the link you will be able to add the number, one by one of family and friends and they will need to tell you the verification code they receive from Twilio. Have them add the number to your contact on their phone. 
+
+#### Now even if cell service is out, if wifi works you may be able to reach their cell and message them or get them to start up Google or another messaging platform you can use together.
+
+##### Prior to setting up the web version you will want to set up a login page with a form of verification to prevent unauthorized charges against your account. This will be tackled soon and reported on.
   
 
