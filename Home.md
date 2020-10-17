@@ -326,9 +326,9 @@ or
 ```
 
 ##### Make sure
-##### * [to obtain/create/update Twilio's sample send_sms.py]
-##### * [to import os]
-##### * [to update the hardcoded SID, TOKEN and Phone Number, using the following as an example, noting that the variables are enclosed in single quotes.]
+#####      * [to obtain/create/update Twilio's sample send_sms.py]()
+#####      * [to import os]()
+#####      * [to update the hardcoded SID, TOKEN and Phone Number, using the following as an example, noting that the variables are enclosed in single quotes.]()
 ##### Example: account_sid = os.environ['TWILIO_ACCOUNT_SID']
 
 ```sh
