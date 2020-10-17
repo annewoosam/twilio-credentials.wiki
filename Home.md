@@ -1,5 +1,6 @@
 Welcome to the twilio-credentials wiki!
 This repo will document the process for creating Twilio secure credentials.
+This sample is based on the reminders instructions.
 Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
 
 $ mkdir twilio_sms_reminders
