@@ -3,7 +3,7 @@
 
 ##### Note the pattern touch, echo, cat to create and seed files then check them based on the documentation.
 
-##### This sample is based on interpreting the reminders instructions. Terminal entries are indicated by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
+##### SAMPLE 1: This sample is based on interpreting the reminders instructions. Terminal entries are indicated by a $ or (env) $. Running Ubuntu 18.04 on a Mac via Vagrant, powered by Chef.
 
 ```sh
 $ mkdir twilio_sms_reminders
@@ -290,7 +290,7 @@ or
 (env) $ git push -u origin master
 ```
 
-##### This sample is based on interpreting multiple documents to secure the send-sms as the sample instructions are insecure which Twilio notes.
+##### SAMPLE 2: This sample is based on interpreting multiple documents to secure the send-sms as the sample instructions are insecure which Twilio notes.
 ##### It assumes you have signed up for Twilio.
 
 ```sh
